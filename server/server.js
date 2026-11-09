@@ -2,8 +2,21 @@
 import express from 'express';
 import {equipment} from './data/equipment.js';
 
+/**
+ * The express app object
+ */
 const app = express();
+
+/**
+ * The port for the server to run on 
+ */
 const PORT = 3001;
+
+/**
+ * Parses requests with JSON payloads for future requests
+ * @mountpoint *
+ * @method ANY
+ */
 app.use(express.json());
 
 /**
@@ -17,6 +30,8 @@ app.get('/', (req, res) => {
 
 /**
  * Returns all equipment products 
+ * @mountpoint /api/equipment
+ * @method GET
  */
 app.get('/api/equipment', (req, res) => {
   res.json(equipment);
