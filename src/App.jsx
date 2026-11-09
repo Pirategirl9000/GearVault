@@ -5,8 +5,14 @@ import initialEquipment from './data/equipment.json';
 import EquipmentCard from './components/EquipmentCard.jsx';
 import EquipmentForm from './components/EquipmentForm.jsx';
 
+/**
+ * The API key for the backend
+ */
 const KEY = 'gearvault-equipment-v1';
 
+/**
+ * The valid statuses for equipment
+ */
 const statuses = ['Available', 'Rented', 'Maintenance'];
 
 export default function App() {

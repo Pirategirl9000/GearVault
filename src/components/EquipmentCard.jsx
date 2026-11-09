@@ -1,4 +1,4 @@
-
+import React from 'react'
 /**
  * Returns a reusable equipment display card component that shows information about an equipment product
  * @param {Object} params All the parameters passed to this component
@@ -7,7 +7,7 @@
  * @param {String} params.item.name The name of the item
  * @param {String} params.item.category The category of the item
  * @param {String} params.item.condition The condition of the item
- * @param {String} params.item.status The status of the item (available, rented, maintenance, etc)
+ * @param {String} params.item.status The status of the item (available, rented or maintenance)
  * @param {Number} params.item.dailyRate The daily rate amount for the item
  * @param {String} params.item.description The description of the item
  * @param {Function} params.onEdit A function for what to do when the edit button is clicked
