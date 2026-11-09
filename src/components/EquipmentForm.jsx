@@ -1,4 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+
+/**
+ * Default inputs for the form state
+ */
 const blank = {
   name: "",
   category: "Camera",
@@ -7,13 +11,33 @@ const blank = {
   dailyRate: "",
   description: "",
 };
+
+/**
+ * Returns an object for editing or adding equipment
+ * @param {Object} params All the props passed to the form
+ * @param {Boolean} params.editing Whether we are editing a product or adding one
+ * @param {Function} params.onSave A function for handling when the form is saved, is passed the data for the new equipment object as an Object
+ * @param {Function} params.onCancel A function for handling when the form is cancelled instead of submitted
+ * @returns A modularized form object for handling creation and editing of equipment products
+ */
 export default function EquipmentForm({ editing, onSave, onCancel }) {
   const [form, setForm] = useState(blank);
+
   useEffect(() => setForm(editing ? { ...editing } : blank), [editing]);
+
+  /**
+   * Triggers when the inputs for the form change, causes the form state to change
+   * @param {Event} e The event sent by the input that changed
+   */
   function update(e) {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   }
+
+  /**
+   * A function for handling form submits
+   * @param {Event} e The event that was fired by the form 
+   */
   function submit(e) {
     e.preventDefault();
     if (!form.name.trim() || Number(form.dailyRate) <= 0) return;
@@ -24,6 +48,8 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
     });
     if (!editing) setForm(blank);
   }
+
+
   return (
     <form onSubmit={submit} className="form">
       <h2>{editing ? "Edit equipment" : "Add equipment"}</h2>
