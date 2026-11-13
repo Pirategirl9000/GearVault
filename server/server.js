@@ -48,7 +48,7 @@ router.get("/", async (req, res) => {
   } catch (error) {
     res.status(500).json({message: "Unable to retrieve equipment"});
   }
-})
+});
 
 router.get("/:id", async (req, res) => {
   try {
@@ -66,6 +66,22 @@ router.get("/:id", async (req, res) => {
   } catch (error) {
     res.status(500).json({message: "Unable to retrive equipment"});
   }
+});
+
+router.post("/", async (req, res) => {
+  try {
+    const item = await Equipment.create(req.body);
+
+    res.status(201).json(item);
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({message: error.message});
+    }
+
+    res.status(500).json({message: "Unable to create equipment"});
+  }
+
+
 })
 
 /*
