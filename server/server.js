@@ -1,113 +1,152 @@
-//1 STARTING POINT: build the routes during class.
-import express from 'express';
-import {equipment} from './data/equipment.js';
+import express from "express";
+//import mongoose from "mongoose";
+//import dotenv from "dotenv";
+import cors from "cors";
+import "dotenv/config"
+//import Equipment from './models/equipment.js';
+import { connectDB } from "./config/db.js";
 
-/**
- * The express app object
- */
+//dotenv.config()
+
 const app = express();
-
-/**
- * The port for the server to run on 
- */
-const PORT = 3001;
-
-/**
- * Parses requests with JSON payloads for future requests
- * @mountpoint *
- * @method ANY
- */
+//add for equipment
+app.use(cors())
+const PORT = process.env.PORT || 3001;
 app.use(express.json());
 
-/**
- * Returns an unformatted request indicating the server is running
- * @mountpoint /
- * @method GET
- */
-app.get('/', (req, res) => {
-  res.send('GearVault API is running');
+app.get("/api/test", (req, res) => {
+  res.json({
+    message: "Gearvault API is running"
+  });
+});
+/*
+app.get("/", (req, res) => {
+  res.send("GearVault API is running");
+});
+*/
+
+async function startServer() {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(
+      `GearVault API running on port ${PORT}`
+    );
+  });
+}
+
+startServer();
+
+/*
+
+app.get("/api/equipment", async (req, res) => {
+  try {
+    const equipment = await Equipment.find();
+    res.json(equipment);
+  } catch (error) {
+    res.status(500).json({
+      message: "Unable to retrieve equipment"
+    });
+  }
 });
 
-/**
- * Returns all equipment products 
- * @mountpoint /api/equipment
- * @method GET
- */
-app.get('/api/equipment', (req, res) => {
+app.post("/api/equipment", async (req, res) => {
+  try {
+    const equipment = await Equipment.create(req.body);
+    res.status(201).json(equipment);
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message
+      });
+    }
+    res.status(500).json({
+      message: "Unable to create equipment"
+    });
+  }
+});
+
+/*
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("Connected to MongoDB!");
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => {
+      console.log(`GearVault API running on port ${port}`);
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+  }
+}
+startServer();
+*/
+/*
+// TODO : Add GET /api/equipment
+app.get("/api/equipment", (req, res) => {
   res.json(equipment);
-})
-
-/**
- * Returns all available equipment products
- * @mountpoint /api/equipment/available
- * @method GET
- */
-app.get('/api/equipment/available', (req, res) => {
-  res.json(equipment.filter(val => val.available));
-})
-
-/**
- * Returns the equipment product with the correspoding id
- * @mountpoint /api/equipment/:id
- * @method GET
- * @param req.params.id The id for the product to fetch
- */
-app.get('/api/equipment/:id', (req, res) => {
-  const result = equipment.find(val => val.id === Number(req.params.id));
-
-  if (!result) res.status(404).json("Equipment not Found");
-
-  res.json(result);
-})
-
-/**
- * Responds with a summary of the equipment in the database
- * @mountpoint /api/summary
- * @method GET
- */
-app.get('/api/summary', (req, res) => {
-  const totalEquipment = equipment.length;
-  const totalAvailable = equipment.filter(val => val.available).length;
-  const totalUnavailable = totalEquipment - totalAvailable;
-
+});
+// TODO : Add GET /api/equipment/available (before /:id)
+app.get("/api/equipment/available", (req, res) => {
+  const availableEquipment = equipment.filter(
+    (item) => item.available === true,
+  );
+  res.json(availableEquipment);
+});
+// TODO : Add GET /api/equipment/:id
+app.get("/api/equipment/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const item = equipment.find((item) => item.id === id);
+  if (!item) {
+    return res.status(404).json({
+      error: "Equipment not found",
+    });
+  }
+  res.json(item);
+});
+// TODO : Add query filtering, GET /api/summary and POST /api/equipment
+app.get("/api/summary", (req, res) => {
+  const total = equipment.length;
+  const available = equipment.filter((item) => item.available === true).length;
+  const unavailable = total - available;
   res.json({
-    totalEquipment: totalEquipment,
-    availableEquipment: totalAvailable,
-    unavailableEquipment: totalUnavailable
+    totalEquipment: total,
+    availableEquipment: available,
+    unavailableEquipment: unavailable,
   });
-})
+});
 
-/**
- * Adds the new equipment product based on the request sent
- * @mountpoint /api/equipment
- * @method POST
- * @param {String} body.name The name for the new product
- * @param {String} body.category The category for this product
- * @param {String} body.condition The condition of the product, optional - will default to 'Good'
- */
 app.post("/api/equipment", (req, res) => {
   const { name, category, condition } = req.body;
 
   // Validate required fields
   if (
-    typeof name !== "string" || !name.trim() ||
-    typeof category !== "string" || !category.trim()
+    typeof name !== "string" ||
+    !name.trim() ||
+    typeof category !== "string" ||
+    !category.trim()
   ) {
     return res.status(400).json({
-      error: "Equipment name and category are required"
+      error: "Equipment name and category are required",
     });
   }
 
-  // If we have equipment we set the id to one higher then the highest otherwise we just use 1 for the ID
-  const newId = equipment.length > 0 ? Math.max(...equipment.map(item => item.id)) + 1: 1;
+  // Generate a unique ID for this in-memory dataset
+  const newId =
+    equipment.length > 0
+      ? Math.max(...equipment.map((item) => item.id)) + 1
+      : 1;
 
-  // Create our new piece of equipment to add
   const newEquipment = {
     id: newId,
     name: name.trim(),
     category: category.trim(),
-    condition: (typeof condition === "string" && condition.trim()) ? condition.trim() : "Good",
-    available: true
+    condition:
+      typeof condition === "string" && condition.trim()
+        ? condition.trim()
+        : "Good",
+    available: true,
   };
 
   equipment.push(newEquipment);
@@ -115,4 +154,15 @@ app.post("/api/equipment", (req, res) => {
   res.status(201).json(newEquipment);
 });
 
-app.listen(PORT, () => console.log(`API: http://localhost:${PORT}`));
+app.post("/api/test", (req, res) => {
+  console.log("POST TEST ROUTE REACHED");
+
+  res.status(200).json({
+    message: "POST is working!"
+  });
+});
+*/
+app.listen(PORT, () => {
+  console.log(`GearVault API running on port ${PORT}`);
+});
+
