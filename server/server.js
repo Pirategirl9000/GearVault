@@ -3,9 +3,10 @@ import express from "express";
 //import dotenv from "dotenv";
 import cors from "cors";
 import "dotenv/config"
-//import Equipment from './models/equipment.js';
 import { connectDB } from "./config/db.js";
 import Equipment from "./models/equipment.js";
+import equipmentRoutes from "./routes/equipmentRoutes.js";
+
 
 //dotenv.config()
 
@@ -36,6 +37,7 @@ async function startServer() {
   });
 }
 
+app.use("/api/equipment", equipmentRoutes);
 startServer();
 
 
