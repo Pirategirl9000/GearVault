@@ -1,4 +1,6 @@
 import express from 'express';
+import mongoose from 'mongoose';
+import Equipment from '../models/equipment.js';
 
 const router = express.Router();
 
@@ -83,8 +85,11 @@ router.delete("/:id", async (req, res) => {
     if (!item) {
       return res.status(404).json({message: "Equipment not found"});
     }
+
+    res.json({message: "Equipment deleted successfully"});
+  } catch (error) {
+    res.status(500).json({message: "Unable to delete equipment"});
   }
+});
 
-  // TODO: Fix this since stuff is off screen
-
-})
+export default router;
