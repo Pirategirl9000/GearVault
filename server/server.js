@@ -80,9 +80,35 @@ router.post("/", async (req, res) => {
 
     res.status(500).json({message: "Unable to create equipment"});
   }
+});
 
+router.put("/:id", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({message: "Invalid equipment ID"});
+    }
 
-})
+    const item = await Equipment.findByIdAndUpdate(req.params.id, 
+      {$set: req.body},
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!item) {
+      return res.status(400).json({message: "Equipment not found"});
+    }
+
+    res.json(item);
+  } catch (error) {
+    if (error.name === "ValidationError" || error.name === "CaseError") {
+      return res.status(400).json({message: error.message});
+    }
+
+    res.status(500).json({message: "Unable to update equipment"});
+  }
+});
 
 /*
 
