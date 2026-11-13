@@ -5,6 +5,7 @@ import cors from "cors";
 import "dotenv/config"
 //import Equipment from './models/equipment.js';
 import { connectDB } from "./config/db.js";
+import Equipment from "./models/equipment.js";
 
 //dotenv.config()
 
@@ -36,6 +37,36 @@ async function startServer() {
 }
 
 startServer();
+
+const router = express.Router();
+
+router.get("/", async (req, res) => {
+  try {
+    const equipment = await Equipment.find();
+
+    res.json(equipment);
+  } catch (error) {
+    res.status(500).json({message: "Unable to retrieve equipment"});
+  }
+})
+
+router.get("/:id", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({message: "Invalid equipment ID"});
+    }
+
+    const item = await Equipment.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({message: "Equipment not found"});
+    }
+
+    res.json(item);
+  } catch (error) {
+    res.status(500).json({message: "Unable to retrive equipment"});
+  }
+})
 
 /*
 
