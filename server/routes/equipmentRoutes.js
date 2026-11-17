@@ -2,57 +2,9 @@ import express from 'express';
 import mongoose from 'mongoose';
 import Equipment from '../models/equipment.js';
 
-/**
- * An express route
- * @typedef Route
- * @prop {String} path The path the route is bound to
- * @prop {Function} callback The callback function to execute when a request is sent to this path
- */
+// Pull in the custom JSDoc types
+/**@import * as types from '../typedefs.js*/
 
-/**
- * An express GET {@link Route} 
- * @typedef {Route} GETRoute
- * @see Route
- */
-
-/**
- * An express POST {@link Route}
- * @typedef {Route} POSTRoute
- * @see Route
- */
-
-/**
- * An express PUT {@link Route}
- * @typedef {Route} PUTRoute
- * @see Route
- */
-
-/**
- * An express DELETE {@link Route}
- * @typedef {Route} DELRoute
- * @see Route
- */
-
-/**
- * The condition of a piece of equipment
- * @typedef {"Excellent" | "Good" | "Fair" | "Needs Repair"} Condition
- * @enum {String}
- */
-
-/**
- * A object representation of a piece of equipment
- * @typedef {Object} Equipment
- * @prop {String} name The name of the equipment
- * @prop {String} category The category this equipment belongs to
- * @prop {Boolean} available Whether this piece of equipment is currently available
- * @prop {Number} dailyRate The daily price rate of renting this piece of equipment
- * @prop {Condition} condition The condition of the equipment
- * @prop {String} serialNumber The serial number of the equipment
- * @prop {Number} purchasePrice The price for buying the equipment
- * @prop {String} location The location where the equipment is located
- * @prop {String[]} tags The tags for this product
- * @prop {String} notes Notes about this piece of equipment
- */
 
 /**
  * The express router object that handles equipment routes
@@ -62,15 +14,17 @@ const router = express.Router();
 
 /**
  * Handles requests to the API and responds with all the equipment in the database
- * @type {GETRoute}
+ * @type {types.GETRoute}
  * @mountpoint /
- * @returns {Equipment[]} a JSON array with all the equipment
+ * @returns {types.Equipment[]} a JSON array with all the equipment
  */
 router.get("/", async (req, res) => {
   try {
     const { category, available, maxRate, minRate } = req.query;
 
-    /** Stores all the filters as they are extracted and validated from the request query */
+    //TODO: add typedef for filter object
+
+    /** Stores all the filters as they are extracted and validated from the request query @type {Object} */
     const filter = {};
 
     // Filter by category
@@ -104,7 +58,7 @@ router.get("/", async (req, res) => {
       filter.dailyRate = {...filter.dailyRate, $gte: min};
     }
 
-    /** The equipment requested determined by the filters and existing pieces of equipment @type {Equipment} */
+    /** The equipment requested determined by the filters and existing pieces of equipment @type {types.Equipment} */
     const equipment = await Equipment.find(filter).sort({ dailyRate: 1 });
 
     // Return the results to the client
