@@ -1,7 +1,8 @@
-//equipment.js 
-
 import mongoose from "mongoose";
 
+/**
+ * The schema object that defines how Equipment documents should be created
+ */
 const equipmentSchema = new mongoose.Schema(
   {
     name: {
@@ -66,6 +67,9 @@ const equipmentSchema = new mongoose.Schema(
   }
 );
 
+/**
+ * The constructor for Equipment documents
+ */
 const Equipment = mongoose.model(
   "Equipment",
   equipmentSchema
