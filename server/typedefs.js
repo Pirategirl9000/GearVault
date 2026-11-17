@@ -1,3 +1,6 @@
+// Due to many typedefs being declared I wanted to move them to their own file to keep the stuff I'm writing for intellesense and documentation away from the actual code
+// Thanks to https://stackoverflow.com/a/79240665/32803329 for the code to do this
+
 /**
  * Test object
  * @typedef {Object} Test
