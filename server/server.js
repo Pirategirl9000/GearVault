@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config"
 import { connectDB } from "./config/db.js";
-import Equipment from "./models/equipment.js";
 import equipmentRoutes from "./routes/equipmentRoutes.js";
 
 const app = express();
@@ -18,7 +17,7 @@ app.use(express.json());
 
 /**
  * Test route to check that the server is up
- * @listens GET:/api/test
+ * @listens GET /api/test
  * @returns {Object} A JSON object with a message property saying that hte API is running
  */
 app.get("/api/test", (req, res) => {
