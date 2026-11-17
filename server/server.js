@@ -1,32 +1,35 @@
 import express from "express";
-//import mongoose from "mongoose";
-//import dotenv from "dotenv";
 import cors from "cors";
 import "dotenv/config"
 import { connectDB } from "./config/db.js";
 import Equipment from "./models/equipment.js";
 import equipmentRoutes from "./routes/equipmentRoutes.js";
 
-
-//dotenv.config()
-
 const app = express();
-//add for equipment
+
+
+// Make sure this is working properly for testing
 app.use(cors())
+
 const PORT = process.env.PORT || 3001;
+
+// Parse the JSON requests
 app.use(express.json());
 
+/**
+ * Test route to check that the server is up
+ * @listens GET:/api/test
+ * @returns {Object} A JSON object with a message property saying that hte API is running
+ */
 app.get("/api/test", (req, res) => {
   res.json({
     message: "Gearvault API is running"
   });
 });
-/*
-app.get("/", (req, res) => {
-  res.send("GearVault API is running");
-});
-*/
 
+/**
+ * Connects to the database and starts the backend server
+ */
 async function startServer() {
   await connectDB();
 
@@ -37,7 +40,12 @@ async function startServer() {
   });
 }
 
+/**
+ * Set up the different routes for the equipment
+ */
 app.use("/api/equipment", equipmentRoutes);
+
+// Start up the server
 startServer();
 
 
