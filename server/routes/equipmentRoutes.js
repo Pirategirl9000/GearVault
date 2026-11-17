@@ -40,8 +40,8 @@ import Equipment from '../models/equipment.js';
  */
 
 /**
- * A JSON object representation of a piece of equipment
- * @typedef {Object} EquipmentJSON
+ * A object representation of a piece of equipment
+ * @typedef {Object} Equipment
  * @prop {String} name The name of the equipment
  * @prop {String} category The category this equipment belongs to
  * @prop {Boolean} available Whether this piece of equipment is currently available
@@ -64,17 +64,17 @@ const router = express.Router();
  * Handles requests to the API and responds with all the equipment in the database
  * @type {GETRoute}
  * @mountpoint /
- * @returns {EquipmentJSON[]} a JSON array with all the equipment
+ * @returns {Equipment[]} a JSON array with all the equipment
  */
 router.get("/", async (req, res) => {
   try {
     const { category, available, maxRate, minRate } = req.query;
+
+    /** Stores all the filters as they are extracted and validated from the request query */
     const filter = {};
 
     // Filter by category
-    if (category) {
-      filter.category = category;
-    }
+    if (category) filter.category = category;
 
     // Filter by availability
     if (available !== undefined) {
@@ -104,18 +104,16 @@ router.get("/", async (req, res) => {
       filter.dailyRate = {...filter.dailyRate, $gte: min};
     }
 
-    // Grab the equipment using the filters
+    /** The equipment requested determined by the filters and existing pieces of equipment @type {Equipment} */
     const equipment = await Equipment.find(filter).sort({ dailyRate: 1 });
 
     // Return the results to the client
     res.json(equipment);
   } catch (error) {
-    
     console.error(error);
     res.status(500).json({message: "Unable to retrieve equipment"});
   }
 });
-
 
 router.get("/:id", async (req, res) => {
   try {
