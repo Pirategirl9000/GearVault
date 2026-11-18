@@ -96,6 +96,10 @@ export default function App() {
     window.scrollTo({top: 0, behavior: "smooth"});
   }
 
+  /**
+   * @todo Document this
+   * @param {} item 
+   */
   async function save(item) {
     if (editing) {
       await updateEquipment(editing._id, item);
@@ -109,9 +113,21 @@ export default function App() {
     setShowForm(false);
     await loadEquipment()
   }
-  
-  function remove() {
-    alert("Database deletion will be added Next.");
+
+  /**
+   * @todo Document this
+   */
+  async function remove(id) {
+    const confirmed = window.confirm("Delete this equipment item?");
+
+    if (!confirmed) return;
+    try {
+      await deleteEquipment(id);
+      setSuccess("Equipment deleted successfully");
+      await loadEquipment();
+    } catch (err) {
+      setError(err.message);
+    }
   }
   function cycle() {
     alert("Reservation status will be added Next.");
