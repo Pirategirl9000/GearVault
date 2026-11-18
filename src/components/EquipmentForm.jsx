@@ -17,7 +17,7 @@ const blank = {
  * @param {Object} params.editing The item we are editing if it exists
  * @param {Function} params.onSave A function for handling when the form is saved, is passed the data for the new equipment object as an Object
  * @param {Function} params.onCancel A function for handling when the form is cancelled instead of submitted
- * @returns A modularized form object for handling creation and editing of equipment products
+ * @returns {React.JSX.Element} A modularized form object for handling creation and editing of equipment products
  */
 export default function EquipmentForm({ editing, onSave, onCancel }) {
   const [form, setForm] = useState(blank);

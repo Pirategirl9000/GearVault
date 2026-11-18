@@ -14,7 +14,7 @@ import React from 'react'
  * @param {Function} params.onEdit A function for what to do when the edit button is clicked (recives item)
  * @param {Function} params.onDelete A function for what to do when the delete buton is clicked (recives item.id)
  * @param {Function} params.onReserve A function for what to do when the equipment is reserved
- * @returns A card containing information about a piece of equipment with the provided callbacks for when state needs changed
+ * @returns {React.JSX.Element} A card containing information about a piece of equipment with the provided callbacks for when state needs changed
  */
 export default function EquipmentCard({ item, onEdit, onDelete, onReserve }) {
   return (

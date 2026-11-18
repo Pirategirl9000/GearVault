@@ -13,7 +13,7 @@ const statuses = ["Available", "Unavailable"];
 
 /**
  * The driver code for the App, serves as the root component of the site
- * @returns The website
+ * @returns {React.JSX.Element} The website
  */
 export default function App() {
   // The equipment from the database
