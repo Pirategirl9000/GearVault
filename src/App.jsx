@@ -7,7 +7,7 @@ import { getEquipment, createEquipment, updateEquipment, deleteEquipment} from "
 /**
  * The valid statuses for a piece of equipment
  */
-const statuses = ["Available", "Rented", "Maintenance"];
+const statuses = ["Available", "Unavailable"];
 
 /**
  * The driver code for the App, serves as the root component of the site
@@ -37,7 +37,7 @@ export default function App() {
    * @returns {"Available" | "Rented"} whether the item is available or rented
    */
   function displayStatus(item) {
-    return item.available ? "Available" : "Rented";
+    return item.available ? "Available" : "Unavailable";
   }
 
   /**
