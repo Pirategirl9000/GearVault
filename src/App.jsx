@@ -1,23 +1,26 @@
-
-import React, {
-  useState,
-  useEffect,
-  useMemo
-} from "react";
+import React, { useState, useEffect, useMemo } from "react";
 
 import EquipmentCard from "./components/EquipmentCard.jsx";
 import EquipmentForm from "./components/EquipmentForm.jsx";
 import { getEquipment } from "./services/equipmentApi.js";
 
+/**
+ * The valid statuses for a piece of equipment
+ */
 const statuses = ["Available", "Rented", "Maintenance"];
 
+/**
+ * The driver code for the App, serves as the root component of the site
+ * @returns The website
+ */
 export default function App() {
-  //Equipment now comes from MongoDB, not localStorage.
+  // The equipment from the database
   const [equipment, setEquipment] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  //Preserve existing filters.
+  // Filters.
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
@@ -26,12 +29,18 @@ export default function App() {
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
-  //Convert MongoDB availability into a display status.
+  /**
+   * Converts the item available tag from a boolean to a descriptive string for the user and returns it
+   * @param {Object} item The item whose status should be gotten
+   * @returns {"Available" | "Rented"} whether the item is available or rented
+   */
   function displayStatus(item) {
     return item.available ? "Available" : "Rented";
   }
 
-  //NEW: Retrieve equipment from Express.
+  /**
+   * Pulls in the equipment from the backend database
+   */
   async function loadEquipment() {
     setLoading(true);
     setError("");
@@ -46,20 +55,17 @@ export default function App() {
     }
   }
 
-  //NEW: Load equipment when the application opens.
+  // Pull in the equipment using the load function when app first mounts
   useEffect(() => {
     loadEquipment();
   }, []);
 
-  //Existing category logic.
+  // When the equipment changes refetch all the unique categories for products
   const categories = useMemo(() => {
-    return [
-      "All",
-      ...new Set(equipment.map(item => item.category))
-    ];
+    return ["All", ...new Set(equipment.map(item => item.category))];
   }, [equipment]);
 
-  //Existing filtering logic, adapted to MongoDB.
+  // When equipment or filters change, change what equipment should be displayed with the given filters
   const visible = useMemo(() => {
     return equipment.filter(item => {
       const matchesSearch = item.name
@@ -80,15 +86,16 @@ export default function App() {
     });
   }, [equipment, search, category, status]);
 
-  //Keep the existing editing interaction.
+  /**
+   * Shows the edit form for the item selected and allows editing
+   * @param {import('./components/EquipmentCard.jsx').EquipmentCardComponent} item The equipment card to edit 
+   */
   function edit(item) {
     setEditing(item);
     setShowForm(true);
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    // Scroll to the top of the page where the form appears
+    window.scrollTo({top: 0, behavior: "smooth"});
   }
 
   //Temporary placeholders.
@@ -102,10 +109,11 @@ export default function App() {
   function cycle() {
     alert("Reservation status will be added Next.");
   }
-  const availableCount = equipment.filter(
-    item => item.available
-  ).length;
 
+  /** The current number of available equipment items */
+  const availableCount = equipment.filter(item => item.available).length;
+
+  /** The number of currently rented (unavailable) equipment items */
   const rentedCount = equipment.length - availableCount;
 
   return (
@@ -153,9 +161,7 @@ export default function App() {
               EQUIPMENT MANAGEMENT
             </div>
             <h1>Inventory overview</h1>
-            <p>
-              Manage your rental equipment in one place.
-            </p>
+            <p>Manage your rental equipment in one place.</p>
           </div>
 
           <button
@@ -210,10 +216,7 @@ export default function App() {
                 {visible.length} of {equipment.length} items
               </p>
             </div>
-            <button
-              className="ghost"
-              onClick={loadEquipment}
-            >
+            <button className="ghost" onClick={loadEquipment}>
               Refresh equipment
             </button>
           </div>
@@ -222,35 +225,29 @@ export default function App() {
               aria-label="Search equipment"
               placeholder="Search equipment..."
               value={search}
-              onChange={event =>
-                setSearch(event.target.value)
-              }
+              onChange={e => setSearch(e.target.value)}
             />
             <select
               aria-label="Filter category"
               value={category}
-              onChange={event =>
-                setCategory(event.target.value)
-              }
+              onChange={e => setCategory(e.target.value)}
             >
-              {categories.map(value => (
-                <option key={value}>{value}</option>
-              ))}
+              {/* Map each unique category to an option element for the filter category select */}
+              {categories.map(val => (<option key={val}>{val}</option>))}
             </select>
             <select
               aria-label="Filter status"
               value={status}
-              onChange={event =>
-                setStatus(event.target.value)
-              }
+              onChange={e => setStatus(e.target.value)}
             >
-              {["All", ...statuses].map(value => (
-                <option key={value}>{value}</option>
-              ))}
+              {/* Map each status to an option element for the filter status select */}
+              {["All", ...statuses].map(val => (<option key={val}>{val}</option>))}
             </select>
           </div>
+
           {loading && <p>Loading equipment...</p>}
 
+          {/* If there's an error alert the user and give them a button to re-pull the equipment from the database */}
           {error && (
             <div role="alert">
               <p>Error: {error}</p>
@@ -260,17 +257,18 @@ export default function App() {
             </div>
           )}
 
+          {/* If we finished loading and there wasn't an error we can now display the equipment */}
           {!loading && !error && (
             <>
               <div className="cards">
-                {visible.map(item => (
+                {visible.map(item => ( // For every piece of equipment that is currently visible: render the card
                   <EquipmentCard
                     key={item._id}
                     item={{
-                      ...item,
-                      id: item._id,
-                      status: displayStatus(item),
-                      description: item.notes || ""
+                      ...item,                        // grab all the basic item properties that don't need parsed
+                      id: item._id,                   // Parse Mongo's '_id' to match the Card's 'id' that it expects
+                      status: displayStatus(item),    // Parse the boolean status to be 'rented' or 'available'
+                      description: item.notes || ""   // Parse Mongo's 'notes' to the cards 'description'
                     }}
                     onEdit={edit}
                     onDelete={remove}
