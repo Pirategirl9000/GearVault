@@ -101,17 +101,7 @@ router.get("/:id", async (req, res) => {
  * Tries to create a new product using the given information
  * @type {types.POSTRoute}
  * @mountpoint /
- * @param {types.JSONBody} requestBody The JSON that describes the object to be created
- * @param {String} name The name for the piece of equipment
- * @param {String} category The category this equipment belongs to
- * @param {Boolean} available Whether this product is available
- * @param {Number} dailyRate The daily rate to rent this item for (min = 0)
- * @param {types.Condition="Good"} [condition] The condition the equipment is in
- * @param {String} [serialNumber] The serial number of the equipment
- * @param {Number} [purchasePrice] The purchase price for the equipment if it can be purchased (min = 0)
- * @param {String="Storage Room"} [location] The location this piece of equipment is stored
- * @param {String[]} [tags] The tags this equipment has
- * @param {String=""} [notes] Notes about this piece of equipment
+ * @param {types.Equipment} jsonbody The equipment object to create
  * @return {types.Equipment} The equipment that was created if it was created
  */
 router.post("/", async (req, res) => {
@@ -127,6 +117,14 @@ router.post("/", async (req, res) => {
   }
 });
 
+/**
+ * Updates a piece of equipment with the corresponding id
+ * @type {types.PUTRoute}
+ * @mountpoint /:id
+ * @param {types.QueryParam} id The id of the equipment to modify
+ * @param {types.UEquipment} jsonbody An Equipment-like object 
+ * @return {types.Equipment} The equipment in it's updated state if it was updated
+ */
 router.put("/:id", async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -155,6 +153,8 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+// XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
 // DELETE ALL EQUIPMENT - DATA CLEAN-UP ONLY
 router.delete("/delete-all", async (req, res) => {
   try {
@@ -165,6 +165,8 @@ router.delete("/delete-all", async (req, res) => {
     res.status(500).json({message: "Unable to delete equipment"});
   }
 })
+
+// XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 router.delete("/:id", async (req, res) => {
   try {
