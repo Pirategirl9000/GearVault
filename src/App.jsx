@@ -4,6 +4,8 @@ import EquipmentCard from "./components/EquipmentCard.jsx";
 import EquipmentForm from "./components/EquipmentForm.jsx";
 import { getEquipment, createEquipment, updateEquipment, deleteEquipment} from "./services/equipmentApi.js";
 
+/**@import * as types from '../typedefs.js' */
+
 /**
  * The valid statuses for a piece of equipment
  */
@@ -97,8 +99,8 @@ export default function App() {
   }
 
   /**
-   * @todo Document this
-   * @param {} item 
+   * Saves the current equipment item either by updating the equipment if updating or adding the equipment if adding new equipment
+   * @param {types.Equipment | types.UEquipment} item The equipment item to add or update
    */
   async function save(item) {
     if (editing) {
@@ -115,7 +117,8 @@ export default function App() {
   }
 
   /**
-   * @todo Document this
+   * Removes the equipment item with a matching ID
+   * @param {String} id The id of the item in the database
    */
   async function remove(id) {
     const confirmed = window.confirm("Delete this equipment item?");
@@ -129,6 +132,7 @@ export default function App() {
       setError(err.message);
     }
   }
+
   function cycle() {
     alert("Reservation status will be added Next.");
   }

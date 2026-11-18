@@ -8,7 +8,7 @@ const API_URL = import.meta.env.VITE_API_URL;
  * @param {String} path The path relative to the backend
  * @param {Object} options The options for the request
  * @param {Object} options.headers Additional headers to append to the request (Content-Type="application/json" is automatically added)
- * @returns 
+ * @returns {Promise<any>} Whatever content was returned by the request
  */
 async function apiRequest(path, options = {}) {
   const response = await fetch(
@@ -49,7 +49,7 @@ export function getEquipment() {
 /**
  * Tries to create a new piece of equipment given some object and returns the response from the server
  * @param {types.Equipment} item The new piece of equipment to add
- * @returns {types.Equipment} The equipment that was created
+ * @returns {Promise<types.Equipment>} The equipment that was created
  */
 export function createEquipment(item) {
   return apiRequest("/equipment", {
@@ -62,7 +62,7 @@ export function createEquipment(item) {
  * Updates the equipment with a matching id into the passed item
  * @param {String} id The ID of the equipment to be updated 
  * @param {types.UEquipment} item The new item to replace it with
- * @returns {types.Equipment} The newly updated item
+ * @returns {Promise<types.Equipment>} The newly updated item
  */
 export function updateEquipment(id, item) {
   return apiRequest(`/equipment/${id}`, {
@@ -74,7 +74,7 @@ export function updateEquipment(id, item) {
 /**
  * Deletes the equipment with a matching id
  * @param {String} id The ID of the equipment to be deleted
- * @returns {types.Message} A message indicating the deletion was successful
+ * @returns {Promise<types.Message>} A message indicating the deletion was successful
  */
 export function deleteEquipment(id) {
   return apiRequest(`/equipment/${id}`, {

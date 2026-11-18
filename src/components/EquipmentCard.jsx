@@ -1,5 +1,7 @@
 import React from 'react'
 
+/**@import * as types from '../../typedefs.js'*/
+
 /**
  * An instance of {@link EquipmentCard}
  * @typedef {EquipmentCard} EquipmentCardComponent
@@ -7,19 +9,11 @@ import React from 'react'
 
 /**
  * Returns a reusable equipment display card component that shows information about an equipment product 
- * @todo Change this documentation
  * @param {Object} params All the parameters passed to this component
- * @param {Object} params.item The item to be displayed on the card
- * @param {Number} params.item.id The unique id of the item
- * @param {String} params.item.name The name of the item
- * @param {String} params.item.category The category of the item
- * @param {String} params.item.condition The condition of the item
- * @param {String} params.item.status The status of the item (available, rented or maintenance)
- * @param {Number} params.item.dailyRate The daily rate amount for the item
- * @param {String} params.item.description The description of the item
+ * @param {types.DEquipment} params.item The item to be displayed on the card
  * @param {Function} params.onEdit A function for what to do when the edit button is clicked (recives item)
  * @param {Function} params.onDelete A function for what to do when the delete buton is clicked (recives item.id)
- * @param {Function} params.onStatus A function for what to do when the status button is clicked (recieves item.id)
+ * @param {Function} params.onReserve A function for what to do when the equipment is reserved
  * @returns A card containing information about a piece of equipment with the provided callbacks for when state needs changed
  */
 export default function EquipmentCard({ item, onEdit, onDelete, onReserve }) {
