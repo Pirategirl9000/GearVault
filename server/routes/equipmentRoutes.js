@@ -27,8 +27,6 @@ router.get("/", async (req, res) => {
   try {
     const { category, available, maxRate, minRate } = req.query;
 
-    //TODO: add typedef for filter object
-
     /** Stores all the filters as they are extracted and validated from the request query @type {Object} */
     const filter = {};
 
