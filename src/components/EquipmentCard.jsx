@@ -1,6 +1,12 @@
 import React from 'react'
+
 /**
- * Returns a reusable equipment display card component that shows information about an equipment product
+ * An instance of {@link EquipmentCard}
+ * @typedef {EquipmentCard} EquipmentCardComponent
+ */
+
+/**
+ * Returns a reusable equipment display card component that shows information about an equipment product 
  * @param {Object} params All the parameters passed to this component
  * @param {Object} params.item The item to be displayed on the card
  * @param {Number} params.item.id The unique id of the item
