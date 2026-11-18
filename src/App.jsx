@@ -202,6 +202,11 @@ export default function App() {
           Full-stack mode: Equipment is retrieved
           from MongoDB through the Express API.
         </div>
+
+        {success && (
+          <p role="status" className="notice">{success}</p>
+        )}
+
         <section className="stats">
           <div>
             <span>Total assets</span>
