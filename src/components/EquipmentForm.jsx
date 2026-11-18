@@ -9,7 +9,7 @@ const blank = {
   condition: "Excellent",
   status: "Available",
   dailyRate: "",
-  description: "",
+  notes: "",
 };
 
 /**
@@ -22,9 +22,23 @@ const blank = {
  */
 export default function EquipmentForm({ editing, onSave, onCancel }) {
   const [form, setForm] = useState(blank);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   // If they are currently editing a piece of equipment populate the form with the data from the piece of equipment otherwise fill it with default data
-  useEffect(() => setForm(editing ? { ...editing } : blank), [editing]);
+  useEffect(() => {
+    setForm(
+      editing ? {
+        name: editing.name,
+        category: editing.category,
+        condition: editing.condition,
+        dailyRate: editing.dailyRate,
+        notes: editing.notes || ""
+      } : {...blank}
+    )
+
+    setError("");
+  }, [editing]);
 
   /**
    * Triggers when the inputs for the form change, causes the form state to change
@@ -39,20 +53,41 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
    * A function for handling form submits
    * @param {Event} e The event that was fired by the form 
    */
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
 
-    if (!form.name.trim() || Number(form.dailyRate) <= 0) return;
+    if (!form.name.trim()) {
+      setError("Equipment name is required");
+      return;
+    }
+
+    const rate = Number(form.dailyRate);
+
+    if (!Number.isFinite(rate) || rate < 0) {
+      setError("Daiy rate must be zero or greater");
+      return;
+    }
+
+    setSaving(true);
+    setError("");
 
     // Call whatever function handles the save of the form, if in editing mode this should edit an item otherwise it should add a piece of equipment
-    onSave({
-      ...form,
-      name: form.name.trim(),
-      dailyRate: Number(form.dailyRate),
-    });
+    try {
+      await onSave({
+        name: form.name.trim(),
+        category: form.category,
+        condition: form.condition,
+        dailyRate: rate,
+        notes: form.notes
+      });
 
-    // If an item wasn't passed to edit then we are adding a piece of equipment so we shouldn't clear the form after they submit in case they want to make more alterations
-    if (!editing) setForm(blank);
+      if (!editing)
+        setForm({...blank});
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
   }
 
 
@@ -85,16 +120,6 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
           </select>
         </label>
 
-        {/* Select the status of the equipment (available, rented, maintenance) */}
-        <label>
-          Status
-          <select name="status" value={form.status} onChange={update}>
-            {["Available", "Rented", "Maintenance"].map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-
         {/* Input the daily rate for the piece of equipment */}
         <label>
           Daily rate ($)
@@ -112,25 +137,30 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
 
       {/* Give a description for the piece of equipment */}
       <label>
-        Description
+        Notes
         <textarea
-          name="description"
-          value={form.description}
+          name="notes"
+          value={form.notes}
           onChange={update}
         />
       </label>
 
+      {/* If error was encountered inform the user on the form */}
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
+
       {/* Display button(s) for actions depending on whether they are editing (cancel or save changes) or adding a product (add equipment) */}
       {/* The submit function above handles saving or adding */}
       <div className="form-actions">
-        <button className="primary" type="submit">
-          {editing ? "Save changes" : "Add equipment"}
+        <button className="primary" type="submit" disabled={saving}>
+          {saving ? "Saving..." : editing ? "Save changes" : "Add equipment"}
         </button>
-        {editing && (
-          <button type="button" onClick={onCancel}>
-            Cancel
-          </button>
-        )}
+        <button type="button" onClick={onCancel} disabled={saving}>
+          Cancel
+        </button>
       </div>
     </form>
   );
