@@ -292,15 +292,9 @@ export default function App() {
                 {visible.map(item => ( // For every piece of equipment that is currently visible: render the card
                   <EquipmentCard
                     key={item._id}
-                    item={{
-                      ...item,                        // grab all the basic item properties that don't need parsed
-                      id: item._id,                   // Parse Mongo's '_id' to match the Card's 'id' that it expects
-                      status: displayStatus(item),    // Parse the boolean status to be 'rented' or 'available'
-                      description: item.notes || ""   // Parse Mongo's 'notes' to the cards 'description'
-                    }}
+                    item={item}
                     onEdit={edit}                     // When equipment card edit button is clicked we setEditing to this card's data
                     onDelete={remove}                 // When equipment card delete button is clicked delete this item
-                    onStatus={cycle}                  // When equipment card status button is clicked cycle the status of this item
                   />
                 ))}
               </div>
