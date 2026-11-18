@@ -31,13 +31,8 @@ export default function EquipmentCard({ item, onEdit, onDelete, onStatus }) {
         </span>
       </div>
       <div className="equipment-icon">
-        {item.category === "Camera"
-          ? "📷"
-          : item.category === "Audio"
-            ? "🎙️"
-            : item.category === "Lighting"
-              ? "💡"
-              : "📽️"}
+        {/* set the equipment icon as an emoji using a ternary chain */}
+        {item.category === "Camera" ? "📷" : item.category === "Audio" ? "🎙️" : item.category === "Lighting" ? "💡": "📽️"}
       </div>
       <h3>{item.name}</h3>
       <p>{item.description}</p>
@@ -48,9 +43,7 @@ export default function EquipmentCard({ item, onEdit, onDelete, onStatus }) {
       <div className="actions">
         <button onClick={() => onEdit(item)}>Edit</button>
         <button onClick={() => onStatus(item.id)}>Cycle status</button>
-        <button className="danger" onClick={() => onDelete(item.id)}>
-          Delete
-        </button>
+        <button className="danger" onClick={() => onDelete(item.id)}>Delete</button>
       </div>
     </article>
   );
