@@ -2,11 +2,6 @@
 // Thanks to https://stackoverflow.com/a/79240665/32803329 for the code to do this
 
 /**
- * Test object
- * @typedef {Object} Test
- */
-
-/**
  * The condition of a piece of equipment
  * @typedef {"Excellent" | "Good" | "Fair" | "Needs Repair"} Condition
  * @enum {String}
