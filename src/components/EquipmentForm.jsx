@@ -15,7 +15,7 @@ const blank = {
 /**
  * Returns an object for editing or adding equipment
  * @param {Object} params All the props passed to the form
- * @param {Boolean} params.editing Whether we are editing a product or adding one
+ * @param {Object} params.editing The item we are editing if it exists
  * @param {Function} params.onSave A function for handling when the form is saved, is passed the data for the new equipment object as an Object
  * @param {Function} params.onCancel A function for handling when the form is cancelled instead of submitted
  * @returns A modularized form object for handling creation and editing of equipment products
@@ -23,6 +23,7 @@ const blank = {
 export default function EquipmentForm({ editing, onSave, onCancel }) {
   const [form, setForm] = useState(blank);
 
+  // If they are currently editing a piece of equipment populate the form with the data from the piece of equipment otherwise fill it with default data
   useEffect(() => setForm(editing ? { ...editing } : blank), [editing]);
 
   /**
@@ -40,12 +41,17 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
    */
   function submit(e) {
     e.preventDefault();
+
     if (!form.name.trim() || Number(form.dailyRate) <= 0) return;
+
+    // Call whatever function handles the save of the form, if in editing mode this should edit an item otherwise it should add a piece of equipment
     onSave({
       ...form,
       name: form.name.trim(),
       dailyRate: Number(form.dailyRate),
     });
+
+    // If an item wasn't passed to edit then we are adding a piece of equipment so we shouldn't clear the form after they submit in case they want to make more alterations
     if (!editing) setForm(blank);
   }
 
@@ -58,6 +64,8 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
         <input name="name" value={form.name} onChange={update} required />
       </label>
       <div className="form-grid">
+
+        {/* Select category the equipment belongs to */}
         <label>
           Category
           <select name="category" value={form.category} onChange={update}>
@@ -66,6 +74,8 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
             ))}
           </select>
         </label>
+
+        {/* Select condition the equipment is in */}
         <label>
           Condition
           <select name="condition" value={form.condition} onChange={update}>
@@ -74,6 +84,8 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
             ))}
           </select>
         </label>
+
+        {/* Select the status of the equipment (available, rented, maintenance) */}
         <label>
           Status
           <select name="status" value={form.status} onChange={update}>
@@ -82,6 +94,8 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
             ))}
           </select>
         </label>
+
+        {/* Input the daily rate for the piece of equipment */}
         <label>
           Daily rate ($)
           <input
@@ -94,7 +108,9 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
             required
           />
         </label>
-      </div>
+      </div> {/* This is the end of the grid alignment of inputs for the form */}
+
+      {/* Give a description for the piece of equipment */}
       <label>
         Description
         <textarea
@@ -103,6 +119,9 @@ export default function EquipmentForm({ editing, onSave, onCancel }) {
           onChange={update}
         />
       </label>
+
+      {/* Display button(s) for actions depending on whether they are editing (cancel or save changes) or adding a product (add equipment) */}
+      {/* The submit function above handles saving or adding */}
       <div className="form-actions">
         <button className="primary" type="submit">
           {editing ? "Save changes" : "Add equipment"}

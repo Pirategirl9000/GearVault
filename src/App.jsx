@@ -91,7 +91,7 @@ export default function App() {
    * @param {import('./components/EquipmentCard.jsx').EquipmentCardComponent} item The equipment card to edit 
    */
   function edit(item) {
-    setEditing(item);
+    setEditing(item);  // editing is not a boolean it's the object to be edited but null is falsy so it is used like a bool
     setShowForm(true);
 
     // Scroll to the top of the page where the form appears
@@ -167,7 +167,7 @@ export default function App() {
           <button
             className="primary"
             onClick={() => {
-              setEditing(null);
+              setEditing(null);  {/* This informs the form that it should populate with blank data */}
               setShowForm(value => !value);
             }}
           >
@@ -270,9 +270,9 @@ export default function App() {
                       status: displayStatus(item),    // Parse the boolean status to be 'rented' or 'available'
                       description: item.notes || ""   // Parse Mongo's 'notes' to the cards 'description'
                     }}
-                    onEdit={edit}
-                    onDelete={remove}
-                    onStatus={cycle}
+                    onEdit={edit}                     // When equipment card edit button is clicked we setEditing to this card's data
+                    onDelete={remove}                 // When equipment card delete button is clicked delete this item
+                    onStatus={cycle}                  // When equipment card status button is clicked cycle the status of this item
                   />
                 ))}
               </div>

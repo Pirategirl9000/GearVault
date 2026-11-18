@@ -16,9 +16,9 @@ import React from 'react'
  * @param {String} params.item.status The status of the item (available, rented or maintenance)
  * @param {Number} params.item.dailyRate The daily rate amount for the item
  * @param {String} params.item.description The description of the item
- * @param {Function} params.onEdit A function for what to do when the edit button is clicked
- * @param {Function} params.onDelete A function for what to do when the delete buton is clicked
- * @param {Function} params.onStatus A function for what to do when the status of an item is changed
+ * @param {Function} params.onEdit A function for what to do when the edit button is clicked (recives item)
+ * @param {Function} params.onDelete A function for what to do when the delete buton is clicked (recives item.id)
+ * @param {Function} params.onStatus A function for what to do when the status button is clicked (recieves item.id)
  * @returns A card containing information about a piece of equipment with the provided callbacks for when state needs changed
  */
 export default function EquipmentCard({ item, onEdit, onDelete, onStatus }) {
