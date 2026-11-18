@@ -7,9 +7,8 @@ const blank = {
   name: "",
   category: "Camera",
   condition: "Excellent",
-  status: "Available",
   dailyRate: "",
-  notes: "",
+  notes: ""
 };
 
 /**
