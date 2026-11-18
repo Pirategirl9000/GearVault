@@ -43,7 +43,7 @@ export default function EquipmentCard({ item, onEdit, onDelete, onReserve }) {
       </div>
       <div className="actions">
         <button onClick={() => onEdit(item)}>Edit</button>
-        <button className="danger" onClick={() => onDelete(item.id)}>Delete</button>
+        <button className="danger" onClick={() => onDelete(item._id)}>Delete</button>
         {onReserve && (
           <button disable={!item.available} onClick={() => onReserve(item)}>Reserve</button>
         )}
