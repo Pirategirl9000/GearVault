@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 
 import EquipmentCard from "./components/EquipmentCard.jsx";
 import EquipmentForm from "./components/EquipmentForm.jsx";
-import { getEquipment } from "./services/equipmentApi.js";
+import { getEquipment, createEquipment, updateEquipment, deleteEquipment} from "./services/equipmentApi.js";
 
 /**
  * The valid statuses for a piece of equipment
@@ -28,6 +28,8 @@ export default function App() {
   //Preserve existing form state.
   const [editing, setEditing] = useState(null);  // This does not store booleans, it stores the object being edited. We use null since it's falsy and can act as a bool when we see fit
   const [showForm, setShowForm] = useState(false);
+
+  const [success, setSuccess] = useState("");
 
   /**
    * Converts the item available tag from a boolean to a descriptive string for the user and returns it
@@ -94,11 +96,20 @@ export default function App() {
     window.scrollTo({top: 0, behavior: "smooth"});
   }
 
-  //Temporary placeholders.
-  //We will replace these with API operations.
-  function save() {
-    alert("Database saving will be added Next.");
+  async function save(item) {
+    if (editing) {
+      await updateEquipment(editing._id, item);
+      setSuccess("Equipment updated successfully");
+    } else {
+      await createEquipment(item);
+      setSuccess("Equipment created successfully");
+    }
+
+    setEditing(null);
+    setShowForm(false);
+    await loadEquipment()
   }
+  
   function remove() {
     alert("Database deletion will be added Next.");
   }
