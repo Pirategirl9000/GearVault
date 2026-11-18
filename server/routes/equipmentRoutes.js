@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import Equipment from '../models/equipment.js';
 
 // Pull in the custom JSDoc types
-/**@import * as types from '../typedefs.js*/
+/**@import * as types from '../../typedefs.js*/
 
 
 /**
@@ -134,10 +134,10 @@ router.put("/:id", async (req, res) => {
     }
 
     const item = await Equipment.findByIdAndUpdate(req.params.id, 
-      {$set: req.body},
+      {$set: req.body},         // $set means atomic, update the equipment with the changes atomically
       {
-        new: true,
-        runValidators: true
+        new: true,              // Return the object after it was updated instead of before
+        runValidators: true     // Check that the data is valid too
       }
     );
 

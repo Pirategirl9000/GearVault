@@ -4,7 +4,7 @@ import "dotenv/config"
 import { connectDB } from "./config/db.js";
 import equipmentRoutes from "./routes/equipmentRoutes.js";
 
-/**@import * as types from './typedefs.js*/
+/**@import * as types from '../typedefs.js*/
 
 /**
  * The express app router
