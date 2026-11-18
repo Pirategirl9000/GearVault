@@ -6,6 +6,9 @@ import equipmentRoutes from "./routes/equipmentRoutes.js";
 
 /**@import * as types from './typedefs.js*/
 
+/**
+ * The express app router
+ */
 const app = express();
 
 
@@ -21,7 +24,7 @@ app.use(express.json());
  * Test route to check that the server is up
  * @type {types.GETRoute}
  * @mountpoint /api/test
- * @returns {Object} A JSON object with a message property saying that hte API is running
+ * @returns {types.Message} A message informing the user that the API is running
  */
 app.get("/api/test", (req, res) => {
   res.json({

@@ -88,5 +88,11 @@
  * @typedef URLParam
  */
 
+/**
+ * A JSON message
+ * @typedef {Object} Message
+ * @prop {String} message The message response
+ */
+
 
 export {}

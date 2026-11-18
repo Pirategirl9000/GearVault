@@ -20,6 +20,7 @@ const router = express.Router();
  * @param {types.QueryParam<Boolean>} [available] The equipment availability to filter by
  * @param {types.QueryParam<Number>} [maxRate] The maximum rental rate to filter by
  * @param {types.QueryParam<Number>} [minRate] The minimum rental rate to filter by
+ * @throws {types.Message} 400 | 500
  * @returns {types.Equipment[]} a JSON array with all the equipment
  */
 router.get("/", async (req, res) => {
@@ -78,6 +79,7 @@ router.get("/", async (req, res) => {
  * @type {types.GETRoute}
  * @mountpoint /:id
  * @param {types.URLParam<String>} id The ID of the equipment to fetch
+ * @throws {types.Message} 400 | 404 | 500
  * @returns {types.Equipment} The equipment with a corresponding ID if it exists
  */
 router.get("/:id", async (req, res) => {
@@ -102,6 +104,7 @@ router.get("/:id", async (req, res) => {
  * @type {types.POSTRoute}
  * @mountpoint /
  * @param {types.Equipment} jsonbody The equipment object to create
+ * @throws {types.Message} 400 | 500
  * @return {types.Equipment} The equipment that was created if it was created
  */
 router.post("/", async (req, res) => {
@@ -123,6 +126,7 @@ router.post("/", async (req, res) => {
  * @mountpoint /:id
  * @param {types.QueryParam} id The id of the equipment to modify
  * @param {types.UEquipment} jsonbody An Equipment-like object 
+ * @throws {types.Message} 400 | 500
  * @return {types.Equipment} The equipment in it's updated state if it was updated
  */
 router.put("/:id", async (req, res) => {
@@ -168,17 +172,23 @@ router.delete("/delete-all", async (req, res) => {
 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
+/**
+ * Deletes the equipment with corresponding id
+ * @type {types.DELRoute}
+ * @mountpoint /:id
+ * @param {types.URLParam<String>} id The id for the equipment to delete 
+ * @throws {types.Message} 400 | 404 | 500
+ * @returns {types.Message} A message telling the user the equipment was deleted successfully
+ */
 router.delete("/:id", async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
+    if (!mongoose.isValidObjectId(req.params.id))
       return res.status(400).json({message: "Invalid equipment ID"});
-    }
-
+    
     const item = await Equipment.findByIdAndDelete(req.params.id);
 
-    if (!item) {
+    if (!item) 
       return res.status(404).json({message: "Equipment not found"});
-    }
 
     res.json({message: "Equipment deleted successfully"});
   } catch (error) {
