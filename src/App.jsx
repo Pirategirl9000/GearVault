@@ -26,7 +26,7 @@ export default function App() {
   const [status, setStatus] = useState("All");
 
   //Preserve existing form state.
-  const [editing, setEditing] = useState(null);
+  const [editing, setEditing] = useState(null);  // This does not store booleans, it stores the object being edited. We use null since it's falsy and can act as a bool when we see fit
   const [showForm, setShowForm] = useState(false);
 
   /**
@@ -68,21 +68,17 @@ export default function App() {
   // When equipment or filters change, change what equipment should be displayed with the given filters
   const visible = useMemo(() => {
     return equipment.filter(item => {
-      const matchesSearch = item.name
-        .toLowerCase()
-        .includes(search.toLowerCase());
+      // Does some part of the name match the search?
+      const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase());
 
-      const matchesCategory =
-        category === "All" ||
-        item.category === category;
+      // Does the category match?
+      const matchesCategory = category === "All" || item.category === category;
 
-      const matchesStatus =
-        status === "All" ||
-        displayStatus(item) === status;
+      // Does the status match?
+      const matchesStatus = status === "All" || displayStatus(item) === status;
 
-      return matchesSearch &&
-        matchesCategory &&
-        matchesStatus;
+      // Return it if it matches the filters
+      return matchesSearch && matchesCategory && matchesStatus;
     });
   }, [equipment, search, category, status]);
 
