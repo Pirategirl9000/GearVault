@@ -27,6 +27,8 @@
  * @prop {String} notes Notes about this piece of equipment
  */
 
+
+
 /**
  * An express route
  * @typedef Route
@@ -66,6 +68,11 @@
 /**
  * A URL parameter
  * @typedef URLParam
+ */
+
+/**
+ * The JSON body for a request
+ * @typedef {Object} JSONBody
  */
 
 

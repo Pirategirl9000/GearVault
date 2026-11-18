@@ -4,6 +4,8 @@ import "dotenv/config"
 import { connectDB } from "./config/db.js";
 import equipmentRoutes from "./routes/equipmentRoutes.js";
 
+/**@import * as types from './typedefs.js*/
+
 const app = express();
 
 
@@ -17,7 +19,8 @@ app.use(express.json());
 
 /**
  * Test route to check that the server is up
- * @listens GET /api/test
+ * @type {types.GETRoute}
+ * @mountpoint /api/test
  * @returns {Object} A JSON object with a message property saying that hte API is running
  */
 app.get("/api/test", (req, res) => {
@@ -40,7 +43,9 @@ async function startServer() {
 }
 
 /**
- * Set up the different routes for the equipment
+ * Set up the routes for equipment requests
+ * @type {express.Router}
+ * @mountpoint /api/equipment
  */
 app.use("/api/equipment", equipmentRoutes);
 

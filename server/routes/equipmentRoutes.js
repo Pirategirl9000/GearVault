@@ -75,6 +75,7 @@ router.get("/", async (req, res) => {
 
 /**
  * Returns the equipment with a specific ID
+ * @type {types.GETRoute}
  * @mountpoint /:id
  * @param {types.URLParam<String>} id The ID of the equipment to fetch
  * @returns {types.Equipment} The equipment with a corresponding ID if it exists
@@ -97,7 +98,21 @@ router.get("/:id", async (req, res) => {
 });
 
 /**
- * 
+ * Tries to create a new product using the given information
+ * @type {types.POSTRoute}
+ * @mountpoint /
+ * @param {types.JSONBody} requestBody The JSON that describes the object to be created
+ * @param {String} name The name for the piece of equipment
+ * @param {String} category The category this equipment belongs to
+ * @param {Boolean} available Whether this product is available
+ * @param {Number} dailyRate The daily rate to rent this item for (min = 0)
+ * @param {types.Condition="Good"} [condition] The condition the equipment is in
+ * @param {String} [serialNumber] The serial number of the equipment
+ * @param {Number} [purchasePrice] The purchase price for the equipment if it can be purchased (min = 0)
+ * @param {String="Storage Room"} [location] The location this piece of equipment is stored
+ * @param {String[]} [tags] The tags this equipment has
+ * @param {String=""} [notes] Notes about this piece of equipment
+ * @return {types.Equipment} The equipment that was created if it was created
  */
 router.post("/", async (req, res) => {
   try {
@@ -105,9 +120,8 @@ router.post("/", async (req, res) => {
 
     res.status(201).json(item);
   } catch (error) {
-    if (error.name === "ValidationError") {
+    if (error.name === "ValidationError")
       return res.status(400).json({message: error.message});
-    }
 
     res.status(500).json({message: "Unable to create equipment"});
   }
