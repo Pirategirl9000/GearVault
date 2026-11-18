@@ -58,5 +58,15 @@
  * @see Route
  */
 
+/**
+ * A query parameter
+ * @typedef QueryParam
+ */
+
+/**
+ * A URL parameter
+ * @typedef URLParam
+ */
+
 
 export {}

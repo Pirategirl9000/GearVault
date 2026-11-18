@@ -13,9 +13,13 @@ import Equipment from '../models/equipment.js';
 const router = express.Router();
 
 /**
- * Handles requests to the API and responds with all the equipment in the database
+ * Responds to GET requests with all the equipment
  * @type {types.GETRoute}
  * @mountpoint /
+ * @param {types.QueryParam<String>} [category] The category to filter by
+ * @param {types.QueryParam<Boolean>} [available] The equipment availability to filter by
+ * @param {types.QueryParam<Number>} [maxRate] The maximum rental rate to filter by
+ * @param {types.QueryParam<Number>} [minRate] The minimum rental rate to filter by
  * @returns {types.Equipment[]} a JSON array with all the equipment
  */
 router.get("/", async (req, res) => {
@@ -69,24 +73,32 @@ router.get("/", async (req, res) => {
   }
 });
 
+/**
+ * Returns the equipment with a specific ID
+ * @mountpoint /:id
+ * @param {types.URLParam<String>} id The ID of the equipment to fetch
+ * @returns {types.Equipment} The equipment with a corresponding ID if it exists
+ */
 router.get("/:id", async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
+    if (!mongoose.isValidObjectId(req.params.id)) 
       return res.status(400).json({message: "Invalid equipment ID"});
-    }
 
     const item = await Equipment.findById(req.params.id);
 
-    if (!item) {
+    if (!item) 
       return res.status(404).json({message: "Equipment not found"});
-    }
 
+    // Item was found so send it over
     res.json(item);
   } catch (error) {
     res.status(500).json({message: "Unable to retrive equipment"});
   }
 });
 
+/**
+ * 
+ */
 router.post("/", async (req, res) => {
   try {
     const item = await Equipment.create(req.body);
