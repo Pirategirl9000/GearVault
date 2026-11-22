@@ -81,9 +81,16 @@
  * @prop {String} category The category of the reserved equipment
  * @prop {Number} dailyRate The dailyRate to reserve this equipment
  * @prop {String} customerName The customer who has this reservation
- * @prop {Status} [status] The status of this reservation (default = "Active")
- * @prop {Date} [reservedAt] The date and time the item was reserved at (default = Date.now)
- * @prop {Date} [returnedAt] When the item was returned if it has been (default = null)
+ * @prop {Status} status The status of this reservation (default = "Active")
+ * @prop {Date} reservedAt The date and time the item was reserved at (default = Date.now)
+ * @prop {Date} returnedAt When the item was returned if it has been (default = null)
+ */
+
+/**
+ * The body for a reservation POST request containing info needed to create a reservation
+ * @typedef {Object} ReservationBody
+ * @prop {EquipmentID} equipmentId The id of the equipment that is being reserved
+ * @prop {String} customerName The name of the customer reserving this
  */
 
 
