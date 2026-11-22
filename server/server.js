@@ -1,8 +1,11 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config"
+
 import { connectDB } from "./config/db.js";
+
 import equipmentRoutes from "./routes/equipmentRoutes.js";
+import reservationRoutes from "./routes/reservationRoutes.js";
 
 /**@import * as types from '../typedefs.js*/
 
@@ -51,6 +54,13 @@ async function startServer() {
  * @mountpoint /api/equipment
  */
 app.use("/api/equipment", equipmentRoutes);
+
+/**
+ * Set up the routes for reservation requests
+ * @type {express.Router}
+ * @mountpoint /api/reservations
+ */
+app.use("/api/reservations", reservationRoutes);
 
 // Start up the server
 startServer();

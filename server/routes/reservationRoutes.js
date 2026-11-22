@@ -6,6 +6,10 @@ import Reservation from "../models/reservation.js";
 
 /**@import * as types from '../../typedefs.js*/
 
+/**
+ * The router for handling requests about equipment reservations
+ * @type {express.Router}
+ */
 const router = express.Router();
 
 /**
