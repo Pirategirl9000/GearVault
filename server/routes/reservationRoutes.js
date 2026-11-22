@@ -33,7 +33,7 @@ router.get("/", async (req, res) => {
  * @type {types.POSTRoute}
  * @mountpoint /
  * @param {types.ReservationBody} jsonbody The JSON body of the post request containing info for creating reservation
- * @throws {types.Message} 400 | 409
+ * @throws {types.Message} 400 | 409 | 500
  * @returns {types.Reservation}
  */
 router.post("/" , async (req, res) => {
@@ -66,7 +66,7 @@ router.post("/" , async (req, res) => {
             const error = new Error("Equipment unavailable or not found");
 
             error.status = 409;
-            throw error
+            throw error;
         }
 
         const created = await Reservation.create(
@@ -81,7 +81,7 @@ router.post("/" , async (req, res) => {
         newReservation = created[0];  // End the transaction by saving the new reservation 
         });
 
-        res.status(201).json(newReservation);  // Return the new reservation
+        res.status(201).json(newReservation);  // Return the new reservation if everything went good
     } catch (err) {
         if (err.status === 409 || error.code === 11000)
             return res.status(409).json({message: "Equipment is already reserved"});
