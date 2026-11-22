@@ -1,6 +1,8 @@
 import express from 'express';
 import mongoose from 'mongoose';
+
 import Equipment from '../models/equipment.js';
+import Reservation from '../models/reservation.js';
 
 // Pull in the custom JSDoc types
 /**@import * as types from '../../typedefs.js*/
@@ -133,7 +135,7 @@ router.post("/", async (req, res) => {
  * Updates a piece of equipment with the corresponding id
  * @type {types.PUTRoute}
  * @mountpoint /:id
- * @param {types.URLParam} id The id of the equipment to modify
+ * @param {types.URLParam<String>} id The id of the equipment to modify
  * @param {types.EquipmentBody} jsonbody The JSON body with info for updating the equipment
  * @throws {types.Message} 400 | 500
  * @return {types.Equipment} The equipment in it's updated state if it was updated
@@ -174,27 +176,12 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-
-// DELETE ALL EQUIPMENT - DATA CLEAN-UP ONLY
-router.delete("/delete-all", async (req, res) => {
-  try {
-    const result = await Equipment.deleteMany({});
-    res.json({message: "All equipment deleted successfully", deletedCount: result.deletedCount})
-  } catch (error) {
-    console.error("Delete all erro: ", error);
-    res.status(500).json({message: "Unable to delete equipment"});
-  }
-})
-
-// XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-
 /**
  * Deletes the equipment with corresponding id
  * @type {types.DELRoute}
  * @mountpoint /:id
  * @param {types.URLParam<String>} id The id for the equipment to delete 
- * @throws {types.Message} 400 | 404 | 500
+ * @throws {types.Message} 400 | 404 | 409 | 500
  * @returns {types.Message} A message telling the user the equipment was deleted successfully
  */
 router.delete("/:id", async (req, res) => {
@@ -202,6 +189,11 @@ router.delete("/:id", async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id))
       return res.status(400).json({message: "Invalid equipment ID"});
     
+    const hasReservations = await Reservation.exists({equipment: req.params.id});
+
+    if (hasReservations)
+      return res.status(409).json({message: "Equipment with reservation history cannot be deleted"});
+
     const item = await Equipment.findByIdAndDelete(req.params.id);
 
     if (!item) 
