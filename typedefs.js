@@ -120,6 +120,12 @@
  */
 
 /**
+ * An express PATCH {@link Route}
+ * @typedef {Route} PATCHRoute
+ * @see Route
+ */
+
+/**
  * An express DELETE {@link Route}
  * @typedef {Route} DELRoute
  * @see Route

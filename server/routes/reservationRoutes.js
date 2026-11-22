@@ -91,3 +91,67 @@ router.post("/" , async (req, res) => {
         res.status(500).json({message: "Unable to create reservation"});
     }
 });
+
+/**
+ * Returns a piece of equipment by making it available again
+ * @type {types.PATCHRoute}
+ * @mountpoint /:id/return
+ * @param {types.URLParam} id The id of the reservation to return
+ * @throws {types.Message} 400 | 404 | 500
+ * @returns {types.Reservation} The reservation after it has been returned
+ */
+router.patch("/:id/return", async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id))
+        return res.status(400).json({message: "Invalid reservation ID"});
+
+    try {
+        let returned;
+
+        // Start a transaction since we're updating two documents
+        await mongoose.connection.transaction(async session => {
+            // Update the reservation
+            const reservation = await Reservation.findOneAndUpdate(
+                {
+                    _id: req.params.id,             // Update reservation with matching ID
+                    status: "Active"                // Update reservation that is also active right now
+                },
+                {
+                    $set: {
+                        status: "Returned",         // Set the state of the reservation to returned
+                        returnedAt: new Date()      // Set the returned date to now
+                    }
+                },
+                {
+                    new: true,                      // Return the updated reservation
+                    session                         // Add this operation to the transaction
+                }
+            );
+
+            if (!reservation) {
+                const error = new Error("Active reservation not found");
+                
+                error.status = 404;
+                throw error;
+            }
+
+            // Make the equipment associated with this reservation available again
+            await Equipment.findByIdAndUpdate(reservation.equipment, 
+                {$set: {available: true}},
+                {session}
+            );
+
+            // Finish the transaction by storing the reservation for returning
+            returned = reservation;
+        });
+
+        res.json(returned);
+    } catch (err) {
+        if (err.status === 404)
+            return res.status(404).json({message: err.message});
+
+        console.error(err);
+        res.status(500).json({message: "Unable to return equipment"});
+    }
+})
+
+export default router;
