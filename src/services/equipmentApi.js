@@ -81,3 +81,34 @@ export function deleteEquipment(id) {
     method: "DELETE"
   });
 }
+
+/**
+ * Returns all the reservations for equipment
+ * @returns {Promise<types.Reservation[]} All the reservations in the database
+ */
+export function getReservations() {
+  return apiRequest("/reservations");
+}
+
+/**
+ * Creates and returns a new reservation
+ * @param {types.ReservationBody} data The body containing the new reservation
+ * @returns {Promise<types.Reservation>} The reservation that was created
+ */
+export function createReservation(data) {
+  return apiRequest("/reservations", {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+}
+
+/**
+ * Returns the reservation with a corresponding id
+ * @param {String} id The reservation id to return
+ * @returns {Promise<types.Reservation>} The reservation after being returned
+ */
+export function returnReservation(id) {
+  return apiRequest(`/reservations/${id}/return`, {
+    method: "PATCH"
+  });
+}
