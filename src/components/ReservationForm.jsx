@@ -13,6 +13,10 @@ export default function ReservationForm({equipment, onReserve, onCancel}) {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
+    /**
+     * Submits the form by creating a reservation
+     * @param {Event} event The event tied to this function call 
+     */
     async function submit(event) {
         event.preventDefault();
 
@@ -24,6 +28,7 @@ export default function ReservationForm({equipment, onReserve, onCancel}) {
         setSaving(true);
         setError("");
         
+        // Try to reserve the equipment
         try {
             await onReserve({
                 equipmentId: equipment._id,
@@ -37,7 +42,7 @@ export default function ReservationForm({equipment, onReserve, onCancel}) {
     }
 
     return (
-        <form className="form" onSubmit={submit}>
+        <form className="form" onSubmit={submit}>  {/* Submission triggers a reservation to be created */}
             <h2>Reserve {equipment.name}</h2>
             <p>Daily rental rate: ${equipment.dailyRate}</p>
             <label>
