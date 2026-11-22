@@ -309,6 +309,15 @@ export default function App() {
           />
         )}
 
+        {reservationItem && (
+          <ReservationForm
+            key={reservationItem._id}
+            equipment={reservationItem}
+            onReserve={handleReserve}
+            onCancel={() => setReservationItem(null)}
+          />
+        )}
+
         <section className="inventory">
           <div className="section-head">
             <div>
@@ -368,6 +377,7 @@ export default function App() {
                     item={item}
                     onEdit={edit}                     // When equipment card edit button is clicked we setEditing to this card's data
                     onDelete={remove}                 // When equipment card delete button is clicked delete this item
+                    onReserve={setReservationItem}    // When equipment card reserve button is clicked set the reserved item to this one
                   />
                 ))}
               </div>
