@@ -100,7 +100,7 @@ router.post("/" , async (req, res) => {
  * Returns a piece of equipment by making it available again
  * @type {types.PATCHRoute}
  * @mountpoint /:id/return
- * @param {types.URLParam} id The id of the reservation to return
+ * @param {types.URLParam<String>} id The id of the reservation to return
  * @throws {types.Message} 400 | 404 | 500
  * @returns {types.Reservation} The reservation after it has been returned
  */
