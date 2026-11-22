@@ -2,7 +2,10 @@ import React, { useState, useEffect, useMemo } from "react";
 
 import EquipmentCard from "./components/EquipmentCard.jsx";
 import EquipmentForm from "./components/EquipmentForm.jsx";
+import ReservationForm from "./components/ReservationForm.jsx";
+
 import { getEquipment, createEquipment, updateEquipment, deleteEquipment} from "./services/equipmentApi.js";
+import { getReservations, createReservation, returnReservation } from "./services/equipmentApi.js"
 
 /**@import * as types from '../typedefs.js' */
 
@@ -33,6 +36,13 @@ export default function App() {
 
   const [success, setSuccess] = useState("");
 
+  // States for reservations
+  const [reservations, setReservations] = useState([]);
+  const [reservationItem, setReservationItem] = useState(null);
+  const [reservationError, setReservationError] = useState("");
+  const [reservationsLoading, setReservationsLoading] = useState(true);
+  const [returningId, setReturningId] = useState(null);
+
   /**
    * Converts the item available tag from a boolean to a descriptive string for the user and returns it
    * @param {Object} item The item whose status should be gotten
@@ -56,6 +66,23 @@ export default function App() {
       setError(err.message);
     } finally {
       setLoading(false);
+    }
+  }
+
+  /**
+   * Pulls in the reservations from the backend database
+   */
+  async function loadReservations() {
+    setReservationsLoading(true);
+    setReservationError(true);
+
+    try {
+      const data = await getReservations();
+      setReservations(data);
+    } catch (err) {
+      setReservationError(err.message);
+    } finally {
+      setReservationsLoading(false);
     }
   }
 
