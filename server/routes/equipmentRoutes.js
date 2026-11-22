@@ -101,13 +101,24 @@ router.get("/:id", async (req, res) => {
  * Tries to create a new product using the given information
  * @type {types.POSTRoute}
  * @mountpoint /
- * @param {types.Equipment} jsonbody The equipment object to create
+ * @param {types.EquipmentBody} jsonbody The JSON body containing info for creating a piece of equipment
  * @throws {types.Message} 400 | 500
  * @return {types.Equipment} The equipment that was created if it was created
  */
 router.post("/", async (req, res) => {
   try {
-    const item = await Equipment.create(req.body);
+    const {name, category, dailyRate, condition, notes} = req.body;
+
+    const item = await Equipment.create(
+      {
+        name,
+        category,
+        dailyRate,
+        condition,
+        notes,
+        available: true
+      }
+    );
 
     res.status(201).json(item);
   } catch (error) {
