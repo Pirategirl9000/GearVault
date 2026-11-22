@@ -100,7 +100,27 @@ export default function App() {
     await Promise.all([
       loadEquipment(),
       loadReservations()
-    ])
+    ]);
+  }
+
+  async function handleReturn(id) {
+    setReturningId(id);
+    setReservationError("");
+
+    try {
+      await returnReservation(id);
+
+      setSuccess("Equipment returned successfully");
+
+      await Promise.all([
+        loadEquipment(),
+        loadReservations()
+      ]);
+    } catch (err) {
+      setReservationError(err.message);
+    } finally {
+      setReturningId(null);
+    }
   }
 
   // Pull in the equipment when app first mounts
