@@ -86,7 +86,29 @@ export default function App() {
     }
   }
 
-  // Pull in the equipment using the load function when app first mounts
+  /**
+   * Handles reservations by sending a request to the api and refreshing the data
+   * @param {types.ReservationBody} data The info about the new reservation
+   */
+  async function handleReserve(data) {
+    await createReservation(data);
+
+    setReservationItem(null);
+    setSuccess("Reservation created successfully.");
+
+    // Load in the newly updated reservations and equipment
+    await Promise.all([
+      loadEquipment(),
+      loadReservations()
+    ])
+  }
+
+  // Pull in the equipment when app first mounts
+  useEffect(() => {
+    loadEquipment();
+  }, []);
+
+  // Pull in the reservations when app first mounts
   useEffect(() => {
     loadEquipment();
   }, []);
