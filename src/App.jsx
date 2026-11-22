@@ -392,6 +392,48 @@ export default function App() {
           )}
         </section>
 
+        <section className="inventory">
+          <div className="section-head">
+            <div>
+              <h2>Active reservations</h2>
+              <p>Equipment currently checked out</p>
+            </div>
+            
+            <button className="ghost" onClick={loadReservations}>
+              Refresh reservations
+            </button>
+          </div>
+
+          {reservationsLoading && <p>Loading reservations...</p>}
+
+          {reservationError && (
+            <div role="alert">
+              <p>{reservationError}</p>
+              <button onClick={loadReservations}>Try again</button>
+            </div>
+          )}
+
+          {!reservationsLoading && !reservationError && (
+            <>
+              {reservations
+                .filter(item => item.status === "Active")
+                .map(item => (
+                  <article className="item-card" key={item._id}>
+                    <h3>{item.equipment?.name || "Unknown equipment"}</h3>
+                    <p>Customer: {item.customerName}</p>
+                    <p>Status: {item.status}</p>
+                    <button className="primary" disabled={returningId === item._id} onClick={() => handleReturn(item._id)}>
+                      {returningId === item._id ? "Returning..." : "Return equipment"}
+                    </button>
+                  </article>
+                ))}
+                {!reservations.some(item => item.status === "Active") && (
+                  <p>No active reservations.</p>
+                )}
+            </>
+          )}
+        </section>
+
         <footer>
           GearVault · Full Stack Development · Full Integration Version 
         </footer>
