@@ -209,8 +209,11 @@ export default function App() {
   /** The current number of available equipment items */
   const availableCount = equipment.filter(item => item.available).length;
 
+  /** The number of active reservations */
+  const activeReservations = reservations.filter(item => item.status === "Active");
+
   /** The number of currently rented (unavailable) equipment items */
-  const rentedCount = equipment.length - availableCount;
+  const rentedCount = activeReservations.length;
 
   return (
     <div className="shell">
