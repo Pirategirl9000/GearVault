@@ -133,8 +133,8 @@ router.post("/", async (req, res) => {
  * Updates a piece of equipment with the corresponding id
  * @type {types.PUTRoute}
  * @mountpoint /:id
- * @param {types.QueryParam} id The id of the equipment to modify
- * @param {types.UEquipment} jsonbody An Equipment-like object 
+ * @param {types.URLParam} id The id of the equipment to modify
+ * @param {types.EquipmentBody} jsonbody The JSON body with info for updating the equipment
  * @throws {types.Message} 400 | 500
  * @return {types.Equipment} The equipment in it's updated state if it was updated
  */
@@ -145,7 +145,15 @@ router.put("/:id", async (req, res) => {
     }
 
     const item = await Equipment.findByIdAndUpdate(req.params.id, 
-      {$set: req.body},         // $set means atomic, update the equipment with the changes atomically
+      {$set:                    // Set this atomically
+        {
+          name: req.body.name,
+          category: req.body.category,
+          dailyRate: req.body.dailyRate,
+          condition: req.body.condition,
+          notes: req.body.notes
+        }
+      },
       {
         new: true,              // Return the object after it was updated instead of before
         runValidators: true     // Check that the data is valid too
