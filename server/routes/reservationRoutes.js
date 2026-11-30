@@ -87,7 +87,7 @@ router.post("/" , async (req, res) => {
 
         res.status(201).json(newReservation);  // Return the new reservation if everything went good
     } catch (err) {
-        if (err.status === 409 || error.code === 11000)
+        if (err.status === 409 || err.code === 11000)
             return res.status(409).json({message: "Equipment is already reserved"});
 
         console.error(err);
