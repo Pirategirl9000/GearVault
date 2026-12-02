@@ -41,3 +41,11 @@ Next Connect React to Express with fetch and CORS; migrate CRUD operations.
 - Never put secrets in frontend code.
 - LocalStorage is for frontend practice, not a secure multiuser database.
 - Delete/reset in the browser only changes browser data.
+
+### Contributors
+- Dr. Lori Nicholson
+  - Provided code via assignment instructions
+- Violet French
+  - Implemented code provided
+  - Formatted Code
+  - Added documentation to code
